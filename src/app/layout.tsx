@@ -1,8 +1,12 @@
-import { ThemeProvider } from "@/components/theme-provider"
-import type { Metadata } from "next";
-import "./globals.css";
+import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { H1 } from "@/lib/typography";
+import { cn } from "@/lib/utils";
+import type { Metadata } from "next";
+import { Kode_Mono } from 'next/font/google';
+import "./globals.css";
+
+const kodeMono = Kode_Mono({ subsets: ['latin'], weight: ['700'] })
 
 export const metadata: Metadata = {
   title: "Better Events",
@@ -17,7 +21,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head />
-      <body className="p-2">
+      <body className="!p-2">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -25,7 +29,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <nav className="flex items-center justify-between mb-4 flex-row">
-            <H1 className="text-left">Better Events</H1>
+            <H1 className={cn("text-left", kodeMono.className)}>Better Events</H1>
             <ThemeToggle />
           </nav>
           {children}

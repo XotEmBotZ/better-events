@@ -1,7 +1,7 @@
 'use server'
-import 'server-only'
-import * as cheerio from 'cheerio';
 import { EventDetails } from '@/types/external';
+import * as cheerio from 'cheerio';
+import 'server-only';
 
 export async function getEvents(username: string, password: string) {
     console.log('Fetching events for', username);
@@ -23,7 +23,9 @@ export async function getEvents(username: string, password: string) {
             "Referer": "https://eventhubcc.vit.ac.in/EventHub/login"
         },
         "body": `validateVitian=1&username=${username}&password=${password}`,
-        "method": "POST"
+        "method": "POST",
+        cache: 'force-cache',
+        next: { revalidate: 60 * 60 }
     });
     if (!response.ok) {
         throw new Error(`Failed to fetch events for ${username}: ${response.status} ${response.statusText}`);
@@ -50,7 +52,7 @@ export async function getEvents(username: string, password: string) {
         } else if (card.text().includes('Registration Closed')) {
             eventDetails.status = 'Registration Closed';
         } else {
-            eventDetails.status = 'Unknown';
+            eventDetails.status = 'Registration Closed';
         }
         events.push(eventDetails as EventDetails);
     });

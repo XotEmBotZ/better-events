@@ -9,26 +9,29 @@ import {
 } from "@/components/ui/card"
 import { getEventImageUrl } from "@/lib/utils"
 import { EventDetails } from "@/types/external"
-import Image from "next/image"
+import { format } from "date-fns"
+import { ImageOff, UserRound } from "lucide-react"
+import ImageWithFallback from "./image-with-fallback"
+import { Button } from "./ui/button"
 
 export const Event = ({ eventDetail }: Readonly<{ eventDetail: EventDetails }>) => {
     return (
         <Card >
             <CardContent>
-                <figure className="relative aspect-[2/3] w-full">
-                    {eventDetail.eventId && <Image src={getEventImageUrl(eventDetail.eventId)} alt={eventDetail.title} fill />}
-                </figure>
+                {eventDetail.eventId && <figure className="relative aspect-[3/4] w-full">
+                    {eventDetail.eventId && <ImageWithFallback src={getEventImageUrl(eventDetail.eventId)} alt={eventDetail.title} fallback={<ImageOff className="w-full h-full text-muted" />} fill />}
+                </figure>}
             </CardContent>
 
             <CardHeader>
                 <CardTitle>{eventDetail.title}</CardTitle>
                 <CardDescription>{eventDetail.location}</CardDescription>
-                <CardDescription>{eventDetail.date.toUTCString()}</CardDescription>
+                <CardDescription>{format(eventDetail.date, 'EEEE, dd MMM yyyy')}</CardDescription>
                 <CardDescription>{eventDetail.audience}</CardDescription>
-                <CardAction>{eventDetail.noStud | 0}</CardAction>
+                <CardAction className="flex"><UserRound className="text-sm" />{eventDetail.noStud | 0}</CardAction>
             </CardHeader>
             <CardFooter>
-                <p>{eventDetail.status}-{eventDetail.price}</p>
+                <Button disabled={eventDetail.status === 'Registration Closed'}>{eventDetail.price ? `₹${eventDetail.price}` : "Free"}</Button>
             </CardFooter>
         </Card>
     )

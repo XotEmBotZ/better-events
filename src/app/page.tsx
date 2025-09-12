@@ -1,10 +1,9 @@
-import { EventDetails, eventStatusArr } from "@/types/external";
-import { getEvents } from "./actions";
-import { Suspense, use } from "react";
-import Image from "next/image";
-import { Bitcount_Prop_Double } from 'next/font/google'
-import { H1 } from "@/lib/typography";
 import { Event } from "@/components/event";
+import { H1 } from "@/lib/typography";
+import { EventDetails, eventStatusArr } from "@/types/external";
+import { Bitcount_Prop_Double } from 'next/font/google';
+import { Suspense, use } from "react";
+import { getEvents } from "./actions";
 const bitcountFnt = Bitcount_Prop_Double({ subsets: ['latin'], })
 
 
