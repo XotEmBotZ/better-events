@@ -3,6 +3,7 @@ import { EventDetails } from '@/types/external';
 import * as cheerio from 'cheerio';
 import 'server-only';
 import { cookies } from 'next/headers';
+import { ActionResponse } from '@/types/internal';
 
 export async function getEvents(): Promise<ActionResponse<EventDetails[]>> {
     try {
@@ -12,8 +13,6 @@ export async function getEvents(): Promise<ActionResponse<EventDetails[]>> {
         if (!username || !password) {
             throw new Error('Username or password not found in cookies');
         }
-        console.log('Fetching events for', username);
-
         const response = await fetch("https://eventhubcc.vit.ac.in/EventHub/mainDashboard", {
             "headers": {
                 "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8",
@@ -65,9 +64,7 @@ export async function getEvents(): Promise<ActionResponse<EventDetails[]>> {
             }
             events.push(eventDetails as EventDetails);
         });
-        console.log($('#events > div > div > div:nth-child(84) > div').find('.card-title span').text().trim())
-        console.log($('#events > div > div > div:nth-child(84) > div').find('.fa-users').next('span').next('span').text().trim())
-
+        console.log(`Found ${events.length} events for ${username}`);
         return { success: true, data: events };
     } catch (err) {
         if (err instanceof Error) {

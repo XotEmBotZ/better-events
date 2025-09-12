@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Kode_Mono } from 'next/font/google';
 import "./globals.css";
+import { LoginDialog } from "@/components/login-dialog";
 
 const kodeMono = Kode_Mono({ subsets: ['latin'], weight: ['700'] })
 
@@ -30,7 +31,10 @@ export default function RootLayout({
         >
           <nav className="flex items-center justify-between mb-4 flex-row">
             <H1 className={cn("text-left", kodeMono.className)}>Better Events</H1>
-            <ThemeToggle />
+            <div className="flex gap-2 flex-row">
+              <LoginDialog />
+              <ThemeToggle />
+            </div>
           </nav>
           {children}
         </ThemeProvider>
