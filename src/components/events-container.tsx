@@ -32,10 +32,13 @@ const EventContainer = ({ events }: { events: ActionResponse<EventDetails[]> }) 
     if (!events.success) {
         return <div className="text-red-600">Error: {events.error}</div>
     }
-    const eventList = events.data || []
-    const maxStud = Math.max(...eventList.map(event => event.noStud))
-    const maxFee = Math.min(Math.max(...eventList.map(event => event.fee | 0)), 1000)
-    const venueList = Array.from(new Set(eventList.map(event => event.venue)))
+    const { eventList, maxStud, maxFee, venueList } = useMemo(() => {
+        const eventList = events.data || []
+        const maxStud = Math.max(...eventList.map(event => event.noStud))
+        const maxFee = Math.min(Math.max(...eventList.map(event => event.fee | 0)), 1000)
+        const venueList = Array.from(new Set(eventList.map(event => event.venue)))
+        return { eventList, maxStud, maxFee, venueList }
+    }, [events.data])
 
     const [searchText, setSearchText] = useState('')
     const [noStud, setNoStud] = useState([1, maxStud])
