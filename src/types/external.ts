@@ -2,9 +2,10 @@ export interface EventDetails {
     title: string;
     audience: string;
     date: Date;
-    location: string;
-    price: number;
+    venue: string;
+    fee: number;
     noStud: number;
+    minNoStud: number;
     status: 'Registration Closed' | 'Open';
     eventId?: number;
 }

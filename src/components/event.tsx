@@ -25,13 +25,13 @@ const Event = ({ eventDetail }: Readonly<{ eventDetail: EventDetails }>) => {
 
             <CardHeader>
                 <CardTitle>{eventDetail.title}</CardTitle>
-                <CardDescription>{eventDetail.location}</CardDescription>
+                <CardDescription>{eventDetail.venue}</CardDescription>
                 <CardDescription>{format(eventDetail.date, 'EEEE, dd MMM yyyy')}</CardDescription>
                 <CardDescription>{eventDetail.audience}</CardDescription>
-                <CardAction className="flex"><UserRound className="text-sm" />{eventDetail.noStud | 0}</CardAction>
+                <CardAction className="flex"><UserRound className="text-xs" />{eventDetail.minNoStud && eventDetail.minNoStud != eventDetail.noStud ? `${eventDetail.minNoStud}-` : ''}{eventDetail.noStud | 0}</CardAction>
             </CardHeader>
             <CardFooter>
-                <Button disabled={eventDetail.status === 'Registration Closed'}>{eventDetail.price ? `₹${eventDetail.price}` : "Free"}</Button>
+                <Button disabled={eventDetail.status === 'Registration Closed'}>{eventDetail.fee ? `₹${eventDetail.fee}` : "Free"}</Button>
             </CardFooter>
         </Card>
     )

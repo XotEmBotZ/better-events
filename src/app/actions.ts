@@ -49,10 +49,10 @@ export async function getEvents(): Promise<ActionResponse<EventDetails[]>> {
             eventDetails.audience = card.find('.fa-people-carry-box, .fa-user-check').next('span').text().trim();
             const dateString = card.find('.fa-calendar-days').next('span').text().trim();
             eventDetails.date = new Date(dateString);
-            eventDetails.location = card.find('.fa-map-location-dot').next('span').text().trim();
-            eventDetails.price = parseFloat(card.find('.fa-indian-rupee-sign').next('span').text().trim());
-            eventDetails.noStud = parseInt(card.find('.fa-street-view').next('span').text().trim());
-
+            eventDetails.venue = card.find('.fa-map-location-dot').next('span').text().trim();
+            eventDetails.fee = parseFloat(card.find('.fa-indian-rupee-sign').next('span').text().trim());
+            eventDetails.noStud = parseInt(card.find('.fa-users').next('span').next('span').text().trim()) | parseInt(card.find('.fa-street-view').next('span').text().trim());
+            eventDetails.minNoStud = parseInt(card.find('.fa-users').next('span').text().trim()) || parseInt(card.find('.fa-street-view').next('span').text().trim());
             const viewButton = card.find('button.signin');
             if (viewButton.length > 0) {
                 eventDetails.status = 'Open';
@@ -65,6 +65,9 @@ export async function getEvents(): Promise<ActionResponse<EventDetails[]>> {
             }
             events.push(eventDetails as EventDetails);
         });
+        console.log($('#events > div > div > div:nth-child(84) > div').find('.card-title span').text().trim())
+        console.log($('#events > div > div > div:nth-child(84) > div').find('.fa-users').next('span').next('span').text().trim())
+
         return { success: true, data: events };
     } catch (err) {
         if (err instanceof Error) {
