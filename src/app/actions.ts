@@ -36,15 +36,17 @@ export async function getEvents(username: string, password: string) {
         const eventDetails: Partial<EventDetails> = {};
         eventDetails.title = card.find('.card-title span').text().trim();
         eventDetails.audience = card.find('.fa-people-carry-box, .fa-user-check').next('span').text().trim();
-        eventDetails.date = card.find('.fa-calendar-days').next('span').text().trim();
+        const dateString = card.find('.fa-calendar-days').next('span').text().trim();
+        eventDetails.date = new Date(dateString);
         eventDetails.location = card.find('.fa-map-location-dot').next('span').text().trim();
-        eventDetails.price = card.find('.fa-indian-rupee-sign').next('span').text().trim();
-        eventDetails.views = card.find('.fa-street-view').next('span').text().trim();
+        eventDetails.price = parseFloat(card.find('.fa-indian-rupee-sign').next('span').text().trim());
+        eventDetails.noStud = parseInt(card.find('.fa-street-view').next('span').text().trim());
 
         const viewButton = card.find('button.signin');
         if (viewButton.length > 0) {
             eventDetails.status = 'Open';
-            eventDetails.eventId = viewButton.attr('value');
+            const eventIdValue = viewButton.attr('value');
+            eventDetails.eventId = eventIdValue !== undefined ? parseInt(eventIdValue) : undefined;
         } else if (card.text().includes('Registration Closed')) {
             eventDetails.status = 'Registration Closed';
         } else {

@@ -1,10 +1,11 @@
 export interface EventDetails {
     title: string;
     audience: string;
-    date: string;
+    date: Date;
     location: string;
-    price: string;
-    views: string;
-    status: string;
-    eventId?: string;
+    price: number;
+    noStud: number;
+    status: 'Registration Closed' | 'Open';
+    eventId?: number;
 }
+export const eventStatusArr = ['Registration Closed', 'Open']
