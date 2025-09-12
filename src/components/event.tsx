@@ -14,7 +14,7 @@ import { ImageOff, UserRound } from "lucide-react"
 import ImageWithFallback from "./image-with-fallback"
 import { Button } from "./ui/button"
 
-export const Event = ({ eventDetail }: Readonly<{ eventDetail: EventDetails }>) => {
+const Event = ({ eventDetail }: Readonly<{ eventDetail: EventDetails }>) => {
     return (
         <Card >
             <CardContent>
@@ -36,3 +36,4 @@ export const Event = ({ eventDetail }: Readonly<{ eventDetail: EventDetails }>) 
         </Card>
     )
 }
+export default Event
