@@ -19,9 +19,10 @@ import {
 import { Filter } from "lucide-react"
 import { Label } from './ui/label'
 import { DualRangeSlider } from './ui/dual-range-slider'
+import { Button } from './ui/button'
 
 const EventList = ({ events }: { events: EventDetails[] }) => {
-    return <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
+    return <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4 mt-10">
         {events.map((event, index) => (
             <Event eventDetail={event} key={index} />
         ))}
@@ -63,7 +64,11 @@ const EventContainer = ({ events }: { events: ActionResponse<EventDetails[]> }) 
         return <EventList events={filteredSort} />
     }, [eventList, debouncedSearchText, debouncedFee, debouncedNoStud, debouncedVenue, maxFee])
 
-
+    const handleFilterReset = () => {
+        setNoStud([1, maxStud])
+        setFee([0, maxFee])
+        setVenue('all')
+    }
 
     return (
         <>
@@ -105,6 +110,7 @@ const EventContainer = ({ events }: { events: ActionResponse<EventDetails[]> }) 
                                         </SelectContent>
                                     </Select>
                                 </div>
+                                <Button onClick={handleFilterReset} variant={'destructive'}>Reser Filters</Button>
                                 {/* <div className="grid grid-cols-3 items-center gap-4">
                                     <Label htmlFor="maxWidth">Max. width</Label>
                                     <Input
