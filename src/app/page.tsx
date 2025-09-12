@@ -16,7 +16,7 @@ export default async function Home() {
 
   return <>
     <main className="p-3 bg-background mt-15 text-foreground">
-      <H1 className={bitcountFnt.className + ' text-8xl'}>A Better Events-hub for everyone</H1>
+      <H1 className={bitcountFnt.className + ' text-8xl'}>Events Hub, but BETTER</H1>
       <Suspense fallback={<p>Loading events...</p>}>
         <EventsSuspenseContainer />
       </Suspense>
