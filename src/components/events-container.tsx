@@ -20,6 +20,7 @@ import { Filter } from "lucide-react"
 import { Label } from './ui/label'
 import { DualRangeSlider } from './ui/dual-range-slider'
 import { Button } from './ui/button'
+import { ActionResponse } from '@/types/internal'
 
 const EventList = ({ events }: { events: EventDetails[] }) => {
     return <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4 mt-10">
@@ -30,9 +31,7 @@ const EventList = ({ events }: { events: EventDetails[] }) => {
 }
 
 const EventContainer = ({ events }: { events: ActionResponse<EventDetails[]> }) => {
-    if (!events.success) {
-        return <div className="text-red-600">Error: {events.error}</div>
-    }
+
     const { eventList, maxStud, maxFee, venueList } = useMemo(() => {
         const eventList = events.data || []
         const maxStud = Math.max(...eventList.map(event => event.noStud))
@@ -69,7 +68,9 @@ const EventContainer = ({ events }: { events: ActionResponse<EventDetails[]> }) 
         setFee([0, maxFee])
         setVenue('all')
     }
-
+    if (!events.success) {
+        return <div className="text-red-600">Error: {events.error}</div>
+    }
     return (
         <>
             <div className="w-full flex justify-end-safe gap-2">

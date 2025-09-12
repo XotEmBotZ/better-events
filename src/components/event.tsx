@@ -7,7 +7,7 @@ import {
     CardHeader,
     CardTitle,
 } from "@/components/ui/card"
-import { getEventImageUrl } from "@/lib/utils"
+import { getEventImageUrl, postRedirect } from "@/lib/utils"
 import { EventDetails } from "@/types/external"
 import { format } from "date-fns"
 import { ImageOff, UserRound } from "lucide-react"
@@ -15,6 +15,12 @@ import ImageWithFallback from "./image-with-fallback"
 import { Button } from "./ui/button"
 
 const Event = ({ eventDetail }: Readonly<{ eventDetail: EventDetails }>) => {
+    const handleRedirect = (eventId: number) => {
+        const dataToSend = {
+            eid: `${eventId}`,
+        };
+        postRedirect('https://eventhubcc.vit.ac.in/EventHub/eventPreview', dataToSend);
+    }
     return (
         <Card >
             <CardContent>
@@ -31,7 +37,7 @@ const Event = ({ eventDetail }: Readonly<{ eventDetail: EventDetails }>) => {
                 <CardAction className="flex"><UserRound className="text-xs" />{eventDetail.minNoStud && eventDetail.minNoStud != eventDetail.noStud ? `${eventDetail.minNoStud}-` : ''}{eventDetail.noStud | 0}</CardAction>
             </CardHeader>
             <CardFooter>
-                <Button disabled={eventDetail.status === 'Registration Closed'}>{eventDetail.fee ? `₹${eventDetail.fee}` : "Free"}</Button>
+                <Button onClick={() => handleRedirect(eventDetail.eventId || 0)} disabled={eventDetail.status === 'Registration Closed'}>{eventDetail.fee ? `₹${eventDetail.fee}` : "Free"}</Button>
             </CardFooter>
         </Card>
     )
